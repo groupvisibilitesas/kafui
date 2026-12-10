@@ -21,7 +21,7 @@ USER root
 COPY requirements.txt /tmp/requirements.txt
 RUN set -eux; \
     if [ -s /tmp/requirements.txt ] && grep -qvE '^\s*(#|$)' /tmp/requirements.txt; then \
-        pip install --no-cache-dir -r /tmp/requirements.txt; \
+        pip install --no-cache-dir --break-system-packages -r /tmp/requirements.txt; \
     else \
         echo "aucune dépendance Python supplémentaire"; \
     fi; \
