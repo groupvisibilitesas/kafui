@@ -7,10 +7,19 @@
 # Débogage à distance (VSCode / PyCharm) — activé via ODOO_DEBUGPY=1
 debugpy==1.8.5
 
+# --- Module auto_database_backup (external_dependencies du manifest) --------
+dropbox                        # stockage Dropbox
+pyncclient                     # Nextcloud (import nextcloud_client)
+nextcloud-api-wrapper          # Nextcloud (import nextcloud)
+boto3                          # Amazon S3
+paramiko                       # SFTP
+azure-storage-blob             # Azure Blob Storage
+google-cloud-storage           # Google Cloud Storage
+webdavclient3                  # WebDAV (import webdav3)
+
 # --- Utilitaires fréquents (décommentez selon les besoins du client) --------
 # openupgradelib==3.7.0        # migrations de version
 # phonenumbers==8.13.44        # normalisation des numéros (indicatif +221)
 # python-stdnum==1.20          # validation NINEA / identifiants
 # xlsxwriter==3.2.0            # exports Excel avancés
-# paramiko==3.4.1              # SFTP (échanges bancaires)
 # zeep==4.2.1                  # clients SOAP (ex. administrations)

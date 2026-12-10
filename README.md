@@ -4,7 +4,7 @@
 |---|---|
 | **Client** | `kafui` |
 | **Odoo** | `19.0` — `enterprise` |
-| **Image de base** | `ghcr.io/ndiogoudiop01/odoo:19.0-enterprise` |
+| **Image de base** | `ghcr.io/groupvisibilitesas/odoo-enterprise:19.0-20261117` |
 | **Domaine** | https://kafui.grouplavisibilitesas.com |
 | **Base par défaut** | `kafui` |
 | **Hébergement** | `dokploy` (VPS OVH) — ressource « Docker Compose » |
@@ -20,7 +20,7 @@
 
 ```bash
 git clone <url-du-repo> kafui && cd kafui
-docker login ghcr.io -u <owner>     # une fois, pour tirer l'image de base
+docker login ghcr.io -u <user>      # une fois, pour tirer l'image de base
 make dev                            # build + démarrage en développement
 make logs                           # suivre le démarrage
 ```
