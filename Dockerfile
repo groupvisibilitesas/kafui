@@ -54,7 +54,8 @@ RUN set -eux; \
     mkdir -p /var/lib/odoo /var/log/odoo /etc/odoo; \
     chown -R odoo:odoo /var/lib/odoo /var/log/odoo /etc/odoo /mnt
 
-USER odoo
+# Pas de « USER odoo » : l'entrypoint démarre en root pour réparer les droits
+# des volumes, puis se relance lui-même en utilisateur odoo (setpriv).
 
 EXPOSE 8069 8072 5678
 

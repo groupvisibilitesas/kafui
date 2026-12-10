@@ -11,6 +11,23 @@ set -euo pipefail
 
 log() { printf '[entrypoint] %s\n' "$*" >&2; }
 
+# ------------------------------------------------- 0. droits sur les volumes
+# Le conteneur démarre en root uniquement pour cette étape, puis se relance
+# en utilisateur odoo. Raison : l'UID de « odoo » diffère d'une image de base
+# à l'autre ; un volume rempli par l'ancienne image devient illisible et Odoo
+# échoue avec « /var/lib/odoo/sessions: directory is not writable ».
+if [ "$(id -u)" = "0" ]; then
+  for d in /var/lib/odoo /var/log/odoo; do
+    mkdir -p "${d}"
+    # chown -R seulement si nécessaire : le filestore peut être volumineux.
+    if [ -n "$(find "${d}" -maxdepth 2 ! -user odoo -print -quit)" ]; then
+      log "correction des droits sur ${d} (odoo = UID $(id -u odoo))"
+      chown -R odoo:odoo "${d}"
+    fi
+  done
+  exec setpriv --reuid=odoo --regid=odoo --init-groups "$0" "$@"
+fi
+
 # ---------------------------------------------------------------- 1. defaults
 : "${DB_HOST:=db}"
 : "${DB_PORT:=5432}"
