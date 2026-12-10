@@ -17,6 +17,19 @@ FROM ${ODOO_BASE_IMAGE}
 
 USER root
 
+# --- Outils requis par entrypoint.sh et healthcheck.sh -------------------------
+# envsubst (gettext-base) génère odoo.conf ; curl sert au healthcheck ;
+# pg_isready (postgresql-client) attend la base. Absents de certaines images de
+# base -> le conteneur sort en 127 (« command not found ») et redémarre en boucle.
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends gettext-base curl postgresql-client; \
+    rm -rf /var/lib/apt/lists/*
+
+# C.UTF-8 est toujours présente : évite « perl: warning: Setting locale failed »
+# (pg_isready est un wrapper perl) quand en_US.UTF-8 n'est pas générée.
+ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
+
 # --- Dépendances Python spécifiques à ce client ------------------------------
 COPY requirements.txt /tmp/requirements.txt
 RUN set -eux; \
